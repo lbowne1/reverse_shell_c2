@@ -32,15 +32,6 @@ def run():
         send(command)
         if command == 'exit':
             break
-        # elif command[:2] == 'cd':
-        #     continue
-        # elif command[:8] == 'download':
-        #     with open(command[9:], 'wb') as f:
-        #         file_data = recieve()
-        #         f.write(base64.b64decode(file_data))
-        # elif command[:6] == 'upload':
-        #     with open(command[7:], 'rb') as f:
-        #         send(base64.b64encode(f.read()))
         else:
             result = recieve().encode('utf-8')
             print(result.decode('utf-8'))

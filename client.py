@@ -37,13 +37,6 @@ def run():
             break
         elif command[:2] == 'cd':
             os.chdir(command[3:])
-        # elif command[:8] == 'download':
-        #     with open(command[9:], 'rb') as f:
-        #         send(base64.b64encode(f.read()).decode('utf-8'))
-        # elif command[:6] == 'upload':
-        #     with open(command[7:], 'wb') as f:
-        #         file_data = recieve()
-        #         f.write(base64.b64decode(file_data))
         else:
             process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, stdin=subprocess.PIPE,
