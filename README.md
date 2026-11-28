@@ -1,4 +1,4 @@
-# reverse_shell_c2
+# Reverse Shell C2
 
 ## Prerequisites
 
