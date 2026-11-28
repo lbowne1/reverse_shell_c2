@@ -32,6 +32,9 @@ try:
     shell.send(b"cd ../../bin\n")
     time.sleep(1)
     
+    shell.send(b"mkdir zggrep\n")
+    time.sleep(1)
+    
     shell.send(b"cd zggrep\n")   
     time.sleep(1)
     
@@ -53,21 +56,10 @@ try:
     output = ""
     while shell.recv_ready():
         output += shell.recv(4096).decode("utf-8")     
-    print(output)
-    
-    # TODO uncomment when testing without start at bottom
-    # shell.send(b"python zggrep.py\n")
-    # time.sleep(1)
-    
-    shell.send(b"cd ../../etc/systemd/system\n")
-    # TODO delete after testing
-    output = ""
-    while shell.recv_ready():
-        output += shell.recv(4096).decode("utf-8")     
-    print(output)
+    print(output)   
     
     service_link = f"{repo_path}/main/persist.service\n"
-    shell.send((f"curl -o zggrep.service {service_link}").encode())
+    shell.send((f"sudo curl -fsSL -o /etc/systemd/system/zggrep.service {service_link}").encode())
     print("Downloading service job file...")
     time.sleep(1)
     output = ""
