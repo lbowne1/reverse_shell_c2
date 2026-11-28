@@ -1,5 +1,5 @@
 # start_script.py
-import subprocess, paramiko, config, time
+import paramiko, config, time
 
 hostname = config.VICTIM_IP
 port = 22
