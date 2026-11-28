@@ -1,0 +1,10 @@
+[Unit]
+Description=Run my script at boot
+
+[Service]
+Type=oneshot
+WorkingDirectory=/bin/zggrep
+ExecStart=/bin/python /bin/zggrep/zggrep.py
+
+[Install]
+WantedBy=multi-user.target
